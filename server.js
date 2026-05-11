@@ -7,29 +7,41 @@ dotenv.config();
 
 const app = express();
 
-
+// Middleware
 app.use(cors({ origin: '*' }));
 app.use(express.json());
 app.use(express.static('public'));
 
-
-// This is the KEY line — makes images accessible via URL
+// Serve images
 app.use('/images', express.static('public/images'));
 
-
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => console.log('✅ MongoDB Connected'))
-  .catch(err => console.error('❌ MongoDB Error:', err));
-
-app.use('/api/orders',   require('./routes/orders'));
-app.use('/api/emails',   require('./routes/emails'));
+// Routes
+app.use('/api/orders', require('./routes/orders'));
+app.use('/api/emails', require('./routes/emails'));
 app.use('/api/products', require('./routes/products'));
 
-
+// Test Route
 app.get('/api', (req, res) => {
-  res.json({ message: 'Urbanix API running ✅', version: '1.0.0' });
+  res.json({
+    message: 'Urbanix API running ✅',
+    version: '1.0.0'
+  });
 });
 
+// MongoDB Connection + Start Server
+mongoose.connect(process.env.MONGODB_URI, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+})
+.then(() => {
+  console.log('✅ MongoDB Connected');
 
-const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => console.log(`🚀 Server running on http://localhost:${PORT}`));
+  const PORT = process.env.PORT || 3001;
+
+  app.listen(PORT, () => {
+    console.log(`🚀 Server running on http://localhost:${PORT}`);
+  });
+})
+.catch((err) => {
+  console.error('❌ MongoDB Error:', err);
+});
