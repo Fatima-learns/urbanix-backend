@@ -448,7 +448,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(255,255,255,.06);padding:
         <button class="sz-pill" onclick="selectSize(this)">XL</button>
       </div>
       <div class="featured-btn-row">
-        <button class="btn-wh" onclick="addToCart({name:'Anime Oversized Tee',price:499,cat:'Anime Tee',size:'S',image:'http://localhost:3000/images/featured.png'})">Add to Bag</button>
+        <button class="btn-wh" onclick="addToCart({name:'Anime Oversized Tee',price:499,cat:'Anime Tee',size:'S',image:'http://localhost:3001/images/featured.png'})">Add to Bag</button>
         <button class="btn-razorpay" onclick="goToRazorpay({name:'Anime Oversized Tee',price:499})">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           Buy Now
@@ -551,7 +551,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(255,255,255,.06);padding:
       <div class="lb-visual" style="min-height:640px;">
         <div class="lb-bg">
           <!-- Update src to your actual lookbook image filename -->
-          <img src="http://localhost:3000/images/lookbook/look1.png" alt="Anime Series Lookbook">
+          <img src="http://localhost:3001/images/lookbook/look1.png" alt="Anime Series Lookbook">
         </div>
         <div class="lb-fade"></div>
         <div class="lb-info">
@@ -564,7 +564,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(255,255,255,.06);padding:
     <div class="lb-item reveal">
       <div class="lb-visual">
         <div class="lb-bg">
-          <img src="http://localhost:3000/images/lookbook/look2.png" alt="Urban Edit Lookbook">
+          <img src="http://localhost:3001/images/lookbook/look2.png" alt="Urban Edit Lookbook">
         </div>
         <div class="lb-fade"></div>
         <div class="lb-info">
@@ -577,7 +577,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(255,255,255,.06);padding:
     <div class="lb-item reveal reveal-d1">
       <div class="lb-visual">
         <div class="lb-bg">
-          <img src="http://localhost:3000/images/lookbook/look3.png" alt="Night Shift Lookbook">
+          <img src="http://localhost:3001/images/lookbook/look3.png" alt="Night Shift Lookbook">
         </div>
         <div class="lb-fade"></div>
         <div class="lb-info">
@@ -752,7 +752,7 @@ async function loadProductsFromServer() {
 
   try {
 
-    const response = await fetch('http://localhost:3000/api/products');
+    const response = await fetch('http://localhost:3001/api/products');
 
     if (!response.ok)
       throw new Error(`Server error: ${response.status}`);
